@@ -1,0 +1,50 @@
+@using global::Shared.Model
+@using BlazorClient.Data;
+@inject ApiService apiService
+
+<div>
+    <br />
+    <h3>Write a comment</h3>
+
+    <!-- Brugernavn -->
+    <input placeholder="Your name" type="text" @bind="author" class="form-control" />
+
+    <!-- Kommentar -->
+    <textarea placeholder="Write your comment..." type="text" @bind="content" class="form-control"></textarea>
+
+    <!-- Post-knap -->
+    <button id="createPostButton" type="button" @onclick="CreateNewComment" disabled="@isSubmitting">
+        @(isSubmitting ? "Posting..." : "Post comment")
+    </button>
+    <br/>
+    <br/>
+    <br/>
+</div>
+
+@code {
+    [Parameter] public int PostId { get; set; }
+    [Parameter] public EventCallback<Comment> OnCommentAdded { get; set; }
+
+    private string? content;
+    private string? author;
+    private bool isSubmitting = false;
+
+    private async Task CreateNewComment()
+    {
+        if (string.IsNullOrWhiteSpace(content) || string.IsNullOrWhiteSpace(author))
+            return;
+
+        isSubmitting = true;
+
+        // Opret ny kommentar med både navn og tekst
+        var newComment = await apiService.CreateComment(content, author, PostId);
+
+        // Send den nye kommentar tilbage til PostItem
+        await OnCommentAdded.InvokeAsync(newComment);
+
+        // Nulstil felter
+        content = string.Empty;
+        author = string.Empty;
+        isSubmitting = false;
+    }
+}

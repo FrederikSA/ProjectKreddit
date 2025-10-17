@@ -1,0 +1,47 @@
+@using global::Shared.Model
+@using BlazorClient.Data
+@inject ApiService apiService
+
+<div class="mb-4">
+    <h3>Create a new post</h3>
+
+    <!-- Forfatter -->
+    <input placeholder="Your name" type="text" @bind="author" class="form-control mb-2" />
+
+    <!-- Titel -->
+    <input placeholder="Title" type="text" @bind="title" class="form-control mb-2" />
+    <br/>
+    <!-- Indhold -->
+    <textarea style="margin-top: 0.5rem; padding-top: 1px" placeholder="Write your content..." @bind="content" class="form-control mb-2"></textarea>
+    <br/>
+    <!-- Knap -->
+    <button class="filter-knap" @onclick="CreateNewPost" disabled="@isSubmitting">
+        @(isSubmitting ? "Posting..." : "Create Post")
+    </button>
+</div>
+
+@code {
+    [Parameter] public EventCallback<Post> OnPostAdded { get; set; }
+
+    private string? author;
+    private string? title;
+    private string? content;
+    private bool isSubmitting = false;
+
+    private async Task CreateNewPost()
+    {
+        if (string.IsNullOrWhiteSpace(author) || string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(content))
+            return;
+
+        isSubmitting = true;
+
+        var newPost = await apiService.CreatePost(title, content, author);
+
+        // Send ny post tilbage til parent (PostList)
+        await OnPostAdded.InvokeAsync(newPost);
+
+        // Nulstil felter
+        author = title = content = string.Empty;
+        isSubmitting = false;
+    }
+}

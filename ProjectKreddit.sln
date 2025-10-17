@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "WebApi\WebApi.csproj", "{91069500-6365-4921-A739-5B11FF0EFE9F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorClient", "BlazorClient\BlazorClient.csproj", "{2536AE72-C09C-4E36-95DF-8AF567C64DC9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{7DDF6606-F5A0-4346-875A-3CCF8A5528AE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{91069500-6365-4921-A739-5B11FF0EFE9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91069500-6365-4921-A739-5B11FF0EFE9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91069500-6365-4921-A739-5B11FF0EFE9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91069500-6365-4921-A739-5B11FF0EFE9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2536AE72-C09C-4E36-95DF-8AF567C64DC9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2536AE72-C09C-4E36-95DF-8AF567C64DC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2536AE72-C09C-4E36-95DF-8AF567C64DC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2536AE72-C09C-4E36-95DF-8AF567C64DC9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DDF6606-F5A0-4346-875A-3CCF8A5528AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DDF6606-F5A0-4346-875A-3CCF8A5528AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DDF6606-F5A0-4346-875A-3CCF8A5528AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DDF6606-F5A0-4346-875A-3CCF8A5528AE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

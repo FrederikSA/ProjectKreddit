@@ -1,0 +1,103 @@
+﻿@inherits LayoutComponentBase
+
+@using BlazorClient.Data;
+@using BlazorClient.Shared
+@using global::Shared.Model
+@inject ApiService apiService
+
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+
+<style>
+    div.contents {
+        background-color: #f2f0eb;
+        display: inline-flex; 
+        flex-direction: column;
+        border: 2px solid #452d3d;
+        padding: 10px;
+        margin-top: 20px;
+        align-items: flex-start;  
+    }
+</style>
+
+@if (posts == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="contents">
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th colspan="3">Votes</th>
+        </tr>
+        @foreach (var post in posts)
+        {
+            <tr>
+                <!-- 
+                    These a href links will match the route in the page 'PostItem.razor'.
+                    The route is defined as "/post/{id}" and the id is the post id.
+                -->
+                <td style="padding-right: 2rem;"><a href="/post/@post.PostId">@post.Title</a></td>
+                <td style="padding-right: 2rem;">@post.Content</td>
+                <td>@(post.UpVotes - post.DownVotes)</td>
+                <td><button @onclick="() => Upvote(post.PostId)">Upvote</button></td>
+                <td><button @onclick="() => Downvote(post.PostId)">Downvote</button></td>
+            </tr>
+        }
+    </table>
+    </div>
+    <br/>
+}
+
+<CreatePost OnPostAdded="HandleNewPost"></CreatePost>
+
+@code {
+    private Post[]? posts;
+    private Post? votePost;
+
+    protected override async Task OnInitializedAsync()
+    {
+        posts = await apiService.GetPosts();
+    }
+
+    private async void Upvote(int id)
+    {
+        var updatedPost = await apiService.UpvotePost(id);
+
+        // Find den tilsvarende post i listen
+        var existingPost = posts?.FirstOrDefault(p => p.PostId == id);
+
+        if (existingPost != null)
+        {
+            existingPost.UpVotes = updatedPost.UpVotes;
+            StateHasChanged();
+        }
+    }
+
+    private async void Downvote(int id)
+    {
+        var updatedPost = await apiService.DownvotePost(id);
+
+        // Find den tilsvarende post i listen
+        var existingPost = posts?.FirstOrDefault(p => p.PostId == id);
+
+        if (existingPost != null)
+        {
+            existingPost.DownVotes = updatedPost.DownVotes;
+            StateHasChanged();
+        }
+    }
+
+    private void HandleNewPost(Post newPost)
+    {
+        if (posts == null)
+            posts = Array.Empty<Post>();
+
+        posts = posts.Prepend(newPost).ToArray(); // sæt nyeste øverst
+        StateHasChanged();
+    }
+
+}

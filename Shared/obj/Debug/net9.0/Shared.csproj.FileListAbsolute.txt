@@ -1,0 +1,11 @@
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/bin/Debug/net9.0/Shared.deps.json
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/bin/Debug/net9.0/Shared.dll
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/bin/Debug/net9.0/Shared.pdb
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/obj/Debug/net9.0/Shared.GeneratedMSBuildEditorConfig.editorconfig
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/obj/Debug/net9.0/Shared.AssemblyInfoInputs.cache
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/obj/Debug/net9.0/Shared.AssemblyInfo.cs
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/obj/Debug/net9.0/Shared.csproj.CoreCompileInputs.cache
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/obj/Debug/net9.0/Shared.dll
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/obj/Debug/net9.0/refint/Shared.dll
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/obj/Debug/net9.0/Shared.pdb
+/Users/frederikandersen/RiderProjects/3. semester/ProjectKreddit/Shared/obj/Debug/net9.0/ref/Shared.dll
